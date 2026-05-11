@@ -1,0 +1,22 @@
+# docker-compose.override.yml.example
+# Copy to docker-compose.override.yml and customize for your environment
+
+services:
+  backend:
+    environment:
+      # Set your API keys here (comma-separated)
+      API_KEYS: "your-secret-key-1,your-secret-key-2"
+      # Adjust limits as needed
+      MAX_UPLOAD_MB: 20
+      RESIZE_MAX_DEFAULT: 1200
+      SAMPLE_VISIBLE_MAX: 500000
+    # Uncomment to use external Redis
+    # environment:
+    #   REDIS_URL: "redis://your-redis-host:6379/0"
+    # depends_on:
+    #   - redis  # Remove if using external Redis
+
+  # Uncomment if you want to disable the default Redis service
+  # redis:
+  #   profiles:
+  #     - disabled

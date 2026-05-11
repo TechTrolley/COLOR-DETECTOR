@@ -1,0 +1,40 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      API_KEYS: ""              # or "dev-key-123" for testing with auth
+      REDIS_URL: ""             # Leave empty to disable Redis caching
+      REDIS_ENABLED: "false"    # Set to "true" to enable Redis caching
+      MAX_UPLOAD_MB: 20
+      RESIZE_MAX_DEFAULT: 1200
+      SAMPLE_VISIBLE_MAX: 500000
+    ports:
+      - "8000:80"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+    environment:
+      REACT_APP_API_URL: "/api/v1"
+
+  streamlit:
+    build: ./streamlit
+    depends_on:
+      - backend
+    ports:
+      - "8501:8501"
+    environment:
+      PYTHONUNBUFFERED: "1"
+
+  # Redis is optional - uncomment to enable caching
+  # To enable Redis:
+  # 1. Uncomment the redis service below
+  # 2. Set REDIS_ENABLED="true" in backend environment
+  # 3. Set REDIS_URL="redis://redis:6379/0" in backend environment
+  # redis:
+  #   image: redis:7-alpine
+  #   ports:
+  #     - "6379:6379"
